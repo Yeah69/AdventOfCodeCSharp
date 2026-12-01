@@ -10,6 +10,11 @@ internal abstract class DayOfYear2025<TDay, TData> : DayBase<TDay, TData>, IDay 
     public override int Year => 2025;
 }
 
+internal abstract class DayOfYear2026<TDay, TData> : DayBase<TDay, TData>, IDay where TDay : class, IDay
+{
+    public override int Year => 2026;
+}
+
 internal abstract class DayBase<TDay, TData> : IDay where TDay : class, IDay
 {
     private protected Lazy<TData> ParsedInput;
