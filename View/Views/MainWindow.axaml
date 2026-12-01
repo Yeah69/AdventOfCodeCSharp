@@ -36,11 +36,13 @@
             <ContentControl.DataTemplates>
                 <DataTemplate DataType="viewModels:DayViewModel">
                    <DockPanel VerticalAlignment="Stretch">
-                       <Grid DockPanel.Dock="Bottom" ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto">
-                           <TextBox Grid.Column="0" Grid.Row="0" Text="{Binding FirstPart.Solution}" IsVisible="{Binding FirstPart.Solved}" />
-                           <Button Grid.Column="1" Grid.Row="0" Content="Solve First Part" Command="{Binding FirstPart.SolvePart}" HorizontalAlignment="Stretch" />
-                           <TextBox Grid.Column="0" Grid.Row="1" Text="{Binding SecondPart.Solution}" IsVisible="{Binding SecondPart.Solved}" />
-                           <Button Grid.Column="1" Grid.Row="1" Content="Solve Second Part" Command="{Binding SecondPart.SolvePart}" />
+                       <Grid DockPanel.Dock="Bottom" ColumnDefinitions="*,Auto,Auto" RowDefinitions="Auto,Auto">
+                           <TextBox Grid.Column="0" Grid.Row="0" Text="{Binding FirstPart.Solution}" IsVisible="{Binding FirstPart.Solved}" Foreground="{Binding FirstPart.ResultBrush}" />
+                           <TextBlock Grid.Column="1" Grid.Row="0" Text="{Binding FirstPart.KnownSolution, StringFormat='({0})'}" IsVisible="{Binding FirstPart.KnownSolution, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" VerticalAlignment="Center" Margin="5,0" Foreground="Gray" />
+                           <Button Grid.Column="2" Grid.Row="0" Content="Solve First Part" Command="{Binding FirstPart.SolvePart}" HorizontalAlignment="Stretch" />
+                           <TextBox Grid.Column="0" Grid.Row="1" Text="{Binding SecondPart.Solution}" IsVisible="{Binding SecondPart.Solved}" Foreground="{Binding SecondPart.ResultBrush}" />
+                           <TextBlock Grid.Column="1" Grid.Row="1" Text="{Binding SecondPart.KnownSolution, StringFormat='({0})'}" IsVisible="{Binding SecondPart.KnownSolution, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" VerticalAlignment="Center" Margin="5,0" Foreground="Gray" />
+                           <Button Grid.Column="2" Grid.Row="1" Content="Solve Second Part" Command="{Binding SecondPart.SolvePart}" />
                        </Grid>
                        <TextBox DockPanel.Dock="Top" Text="{Binding Input}" />
                    </DockPanel>
