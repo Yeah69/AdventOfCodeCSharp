@@ -6,7 +6,7 @@ internal class Day02 : DayOfYear2026<Day02, ImmutableArray<long>>
 {
     public override int Number => 2;
 
-    private ImmutableDictionary<char, long> Positions = ImmutableDictionary.Create<char, long>()
+    private readonly ImmutableDictionary<char, long> _positions = ImmutableDictionary.Create<char, long>()
         .Add('r', 0L)
         .Add('o', 1L)
         .Add('y', 2L)
@@ -14,10 +14,10 @@ internal class Day02 : DayOfYear2026<Day02, ImmutableArray<long>>
         .Add('b', 4L)
         .Add('v', 5L);
 
-    private long PositionsCount => Positions.Count;
+    private long PositionsCount => _positions.Count;
 
     protected override ImmutableArray<long> ParseInput() => 
-        [..Input.Select(c => Positions[c])];
+        [..Input.Select(c => _positions[c])];
 
     public override string FirstPart() =>
         SolvePart(ParsedInput.Value);
