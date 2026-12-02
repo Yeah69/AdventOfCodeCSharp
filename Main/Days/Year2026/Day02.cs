@@ -6,28 +6,49 @@ internal class Day02 : DayOfYear2026<Day02, ImmutableArray<long>>
 {
     public override int Number => 2;
 
-    protected override ImmutableArray<long> ParseInput()
-    {
-        var inputSpan = Input.AsSpan();
-        var lineRanges = inputSpan.Split(Environment.NewLine);
-        var parsedInput = new List<long>();
-        foreach (var range in lineRanges)
-        {
-            var line = inputSpan[range];
-            var number = long.Parse(line);
-            parsedInput.Add(number);
-        }
+    private ImmutableDictionary<char, long> Positions = ImmutableDictionary.Create<char, long>()
+        .Add('r', 0L)
+        .Add('o', 1L)
+        .Add('y', 2L)
+        .Add('g', 3L)
+        .Add('b', 4L)
+        .Add('v', 5L);
 
-        return [..parsedInput];
-    }
-    
-    public override string FirstPart()
-    {
-        return Consts.NoSolutionFound;
-    }
+    private long PositionsCount => Positions.Count;
+
+    protected override ImmutableArray<long> ParseInput() => 
+        [..Input.Select(c => Positions[c])];
+
+    public override string FirstPart() =>
+        SolvePart(ParsedInput.Value);
 
     public override string SecondPart()
     {
-        return Consts.NoSolutionFound;
+        var map = ParsedInput.Value.GroupBy(l => l).ToDictionary(g => g.Key, g => g.Count());
+        var current = 0L;
+        var list = new List<KeyValuePair<long, int>>();
+        while (map.Count > 0)
+        {
+            var kvp = map.MaxBy(kvp => CalculateSteps(current, kvp.Key));
+            current = kvp.Key;
+            list.Add(kvp);
+            map.Remove(kvp.Key);
+        }
+        return SolvePart([..list.SelectMany(kvp => Enumerable.Repeat(kvp.Key, kvp.Value))]);
     }
+
+    private string SolvePart(ImmutableArray<long> input)
+    {
+        var current = 0L;
+        var steps = 0L;
+        foreach (var next in input)
+        {
+            steps += CalculateSteps(current, next);
+            current = next;
+        }
+        return steps.ToString();
+    }
+
+    private long CalculateSteps(long current, long next) => 
+        (next > current ? 0L : PositionsCount) + next - current;
 }
