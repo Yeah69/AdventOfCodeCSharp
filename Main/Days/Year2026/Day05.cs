@@ -7,7 +7,7 @@ internal class Day05 : DayOfYear2026<Day05, ImmutableArray<Day05.Button>>
     internal record Digit(long Value);
     internal record Multiply(long Value);
     internal record Divide(long Value);
-    internal record Replace(long Replaced, long Replacement);
+    internal record Replace(char Replaced, char Replacement);
     internal record Octal;
     internal record Backspace;
     internal union Button(Digit, Multiply, Divide, Replace, Octal, Backspace);
@@ -28,7 +28,7 @@ internal class Day05 : DayOfYear2026<Day05, ImmutableArray<Day05.Button>>
                 ['b', 'k', 's', 'p'] => new Backspace(),
                 ['*', ..var numberText] => new Multiply(long.Parse(numberText)),
                 ['/', ..var numberText] => new Divide(long.Parse(numberText)),
-                [var replacedText, '-', '>', var replacementText] => new Replace(long.Parse([replacedText]), long.Parse([replacementText])),
+                [var replacedText, '-', '>', var replacementText] => new Replace(replacedText, replacementText),
                 [var digitText] => new Digit(long.Parse([digitText])),
                 _ => throw new Exception("Invalid input")
             };
@@ -67,10 +67,7 @@ internal class Day05 : DayOfYear2026<Day05, ImmutableArray<Day05.Button>>
                         Multiply { Value: var value } => l * value,
                         Octal => long.Parse(Convert.ToString(l, 8)),
                         Replace { Replaced: var replaced, Replacement: var replacement } => 
-                            long.Parse(
-                                l.ToString().Replace(
-                                    char.Parse(replaced.ToString()), 
-                                    char.Parse(replacement.ToString()))),
+                            long.Parse(l.ToString().Replace(replaced, replacement)),
                         null => throw new Exception("Invalid input")
                     };
                     if (!threeRoundsLimit && newL >= 10000L)
