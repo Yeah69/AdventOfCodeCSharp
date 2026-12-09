@@ -1,0 +1,1 @@
+global using Pos2D = (long X, long Y);
